@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>EasyConverter</title>
+  <meta name="description" content="Converti documenti e immagini direttamente nel browser: DOCX, PDF, PNG, JPG, WEBP, SVG, TXT, HTML. Nessun upload.">
+  <meta name="theme-color" content="#f4f2ee" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#121214" media="(prefers-color-scheme: dark)">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="EasyConverter">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main class="wrap">
+    <header class="top">
+      <div class="brand">
+        <img src="icons/icon.svg" alt="" width="34" height="34">
+        <span>Easy<b>Converter</b></span>
+      </div>
+      <span class="pill" title="I file vengono elaborati sul tuo dispositivo e non vengono caricati su nessun server">🔒 100% nel browser</span>
+    </header>
+
+    <section class="hero">
+      <h1>Converti file,<br><em>senza complicazioni.</em></h1>
+      <p>Documenti e immagini in un tocco: DOCX, PDF, PNG, JPG, WEBP, SVG, TXT, HTML. I tuoi file non lasciano mai il dispositivo.</p>
+    </section>
+
+    <section class="card">
+      <label id="drop" class="drop" tabindex="0">
+        <input id="file" type="file" multiple hidden
+          accept=".pdf,.docx,.doc,.txt,.md,.markdown,.html,.htm,.png,.jpg,.jpeg,.webp,.gif,.bmp,.avif,.svg,image/*,application/pdf">
+        <div class="drop-ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4"/><path d="m6 10 6-6 6 6"/><path d="M4 20h16"/></svg>
+        </div>
+        <strong>Trascina qui i file</strong>
+        <span>oppure <u>scegli dal dispositivo</u></span>
+      </label>
+
+      <ul id="files" class="files"></ul>
+
+      <div id="step2" class="step" hidden>
+        <h2>Converti in</h2>
+        <div id="targets" class="targets" role="radiogroup"></div>
+        <p id="hint" class="hint"></p>
+
+        <div id="options" class="options"></div>
+
+        <button id="go" class="go" disabled>
+          <span class="go-label">Converti</span>
+          <span class="go-bar"></span>
+        </button>
+        <p id="status" class="status" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <section id="results" class="card results" hidden>
+      <div class="results-head">
+        <h2>Pronti</h2>
+        <div class="results-actions">
+          <button id="zipAll" class="ghost" hidden>Scarica tutto (.zip)</button>
+          <button id="clear" class="ghost">Nuova conversione</button>
+        </div>
+      </div>
+      <ul id="outList" class="out"></ul>
+    </section>
+
+    <section class="formats">
+      <h2>Cosa posso convertire</h2>
+      <div class="grid">
+        <div><b>DOCX</b><span>PDF · PNG · JPG · HTML · TXT</span></div>
+        <div><b>PDF</b><span>PNG · JPG · SVG · DOCX · TXT</span></div>
+        <div><b>Immagini</b><span>PNG · JPG · WEBP · PDF · SVG</span></div>
+        <div><b>SVG</b><span>PNG · JPG · WEBP · PDF</span></div>
+        <div><b>TXT / MD</b><span>PDF · DOCX · HTML · PNG</span></div>
+        <div><b>HTML</b><span>PDF · PNG · JPG · TXT · DOCX</span></div>
+      </div>
+      <p class="note">Immagine → SVG vettorializza a colori o in bianco e nero, con rimozione sfondo opzionale. Il vecchio formato <b>.doc</b> (Word 97–2003) non è leggibile nel browser: salvalo come .docx.</p>
+    </section>
+
+    <footer class="foot">EasyConverter · elaborazione locale, nessun upload</footer>
+  </main>
+
+  <div id="toast" class="toast" role="status"></div>
+  <script src="js/app.js"></script>
+</body>
+</html>
